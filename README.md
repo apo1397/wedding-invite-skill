@@ -20,7 +20,7 @@ Ask Claude Code something like *"make a wedding invite website for us"* or *"I w
 ## Install
 
 ```bash
-git clone <this-repo-url> ~/.claude/skills/wedding-invite
+git clone https://github.com/apo1397/wedding-invite-skill.git ~/.claude/skills/wedding-invite
 ```
 
 Then start Claude Code in an empty folder (or your existing Next.js project) and describe what you want. You'll need Node.js 20+; ffmpeg helps for the music step.
