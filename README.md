@@ -26,7 +26,9 @@ Ask your agent something like *"make a wedding invite website for us"* or *"I wa
 
 ## Install (2 minutes)
 
-You need a coding agent, [Node.js 20+](https://nodejs.org) and [git](https://git-scm.com/downloads). [ffmpeg](https://ffmpeg.org/download.html) is optional, for trimming music.
+Works on **Windows, macOS and Linux**. You need a coding agent, [Node.js 22 or newer](https://nodejs.org) (the LTS installer) and [git](https://git-scm.com/downloads). [ffmpeg](https://ffmpeg.org/download.html) is optional, for trimming music.
+
+On Windows, one command in PowerShell installs all three: `winget install OpenJS.NodeJS.LTS Git.Git Gyan.FFmpeg` (then close and reopen PowerShell). On a Mac with Homebrew: `brew install node git ffmpeg`.
 
 ### Option A: one command, any agent (recommended)
 
@@ -38,7 +40,7 @@ The open [`skills`](https://github.com/vercel-labs/skills) installer asks which 
 
 ### Option B: clone into your agent's skills folder
 
-Claude Code (Mac/Linux):
+Claude Code (macOS/Linux):
 
 ```bash
 git clone https://github.com/apo1397/wedding-invite-skill.git ~/.claude/skills/wedding-invite
@@ -50,19 +52,27 @@ Claude Code (Windows PowerShell):
 git clone https://github.com/apo1397/wedding-invite-skill.git "$env:USERPROFILE\.claude\skills\wedding-invite"
 ```
 
-OpenAI Codex:
+OpenAI Codex (macOS/Linux):
 
 ```bash
 git clone https://github.com/apo1397/wedding-invite-skill.git ~/.codex/skills/wedding-invite
+```
+
+OpenAI Codex (Windows PowerShell):
+
+```powershell
+git clone https://github.com/apo1397/wedding-invite-skill.git "$env:USERPROFILE\.codex\skills\wedding-invite"
 ```
 
 Other agents: clone it into the skills folder your agent's docs name (many also read `.agents/skills/` in your project).
 
 ### Option C: any agent, no skills support needed
 
-Clone or download it anywhere (green **Code** button → **Download ZIP**), then start your agent and say:
+Clone or download it anywhere (green **Code** button → **Download ZIP**, then right-click → **Extract All** on Windows), then start your agent and say:
 
 > Read `/path/to/wedding-invite-skill/SKILL.md` and follow it to build our wedding invite.
+
+(On Windows the path looks like `C:\Users\you\Downloads\wedding-invite-skill\SKILL.md`.)
 
 This works with any agent that can read files, including ones without built-in skills.
 
@@ -76,7 +86,7 @@ Re-run `npx skills add apo1397/wedding-invite-skill` (Option A), or `git pull` i
 
 ## Use it
 
-1. Make an empty folder for your invite and open your agent in it (e.g. `mkdir our-invite && cd our-invite`, then `claude`, `codex`, `gemini`, or open the folder in Cursor / VS Code).
+1. Make an empty folder for your invite and open your agent in it: in a terminal (Terminal on Mac, PowerShell on Windows) run `mkdir our-invite`, then `cd our-invite`, then `claude`, `codex` or `gemini`; or open the folder in Cursor / VS Code / the Claude desktop app.
 2. Say what you want, for example:
    - *"Make a wedding invite website for us. Here are some reels I like."*
    - *"Use the wedding-invite skill: engagement e-invite for Riya and Kabir, Pune, 14 March."*
@@ -92,10 +102,12 @@ Tip: use a capable model and attach your inspiration screenshots directly in the
 - `template/`: the complete Next.js 15 app with a fictional couple (Arjun & Meera, Jaipur). Try it on its own:
 
   ```bash
-  cd template && npm install && cp .env.example .env.local
-  # in .env.local: WEDDING_COOKIE_SECRET=anything-long
-  #                WEDDING_GUESTS_JSON=[{"name":"Test Guest","phone":"9999999999"}]
-  npm run dev   # open http://localhost:3000/wedding?g=Test%20Guest
+  cd template
+  npm install
+  cp .env.example .env.local      # Windows PowerShell: copy .env.example .env.local
+  # edit .env.local: WEDDING_COOKIE_SECRET=anything-long
+  #                  WEDDING_GUESTS_JSON=[{"name":"Test Guest","phone":"9999999999"}]
+  npm run dev                     # then open http://localhost:3000/wedding?g=Test%20Guest
   ```
 
 ## Privacy

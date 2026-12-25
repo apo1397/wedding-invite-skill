@@ -3,18 +3,22 @@
 The site is a standard Next.js app with server routes (the gate and RSVP talk to Google), so it needs a host that runs Next.js, not a static-only host. Any of these works; the user does the sign-up and clicks themselves:
 
 - **Vercel** (made by the Next.js team; free hobby plan): import the GitHub repo, it detects Next.js.
-- **Netlify**, **Cloudflare Pages/Workers** (with the Next.js adapter), **Render**, or their own server (`npm run build && npm start`).
+- **Netlify**, **Cloudflare Pages/Workers** (with the Next.js adapter), **Render**, or their own server (`npm run build`, then `npm start`).
 
 Steps below use the import-from-GitHub flow that all of them share.
 
 ## 1. Put the code in a private GitHub repo
 
 ```bash
-git init && git add -A && git commit -m "Our invite"
+git init
+git add -A
+git commit -m "Our invite"
 gh repo create our-invite --private --source . --push
 ```
 
-(or create the repo on github.com and follow its push instructions). Check `.env.local` is **not** in the commit: `git ls-files | grep env` should show only `.env.example`.
+(Separate lines so it works in Windows PowerShell too; `gh` is GitHub's CLI: `winget install GitHub.cli` or `brew install gh`, then `gh auth login`.)
+
+(or create the repo on github.com and follow its push instructions). Check `.env.local` is **not** in the commit: `git ls-files "*env*"` should show only `.env.example`.
 
 ## 2. Import into the host
 

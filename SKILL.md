@@ -61,7 +61,7 @@ Read `references/music.md`. Help them get a file they may use (their own purchas
 ## Phase 4 — Build
 
 1. Copy `template/` to where they want the project (a new folder, or into an existing Next.js App Router app: then copy `src/app/wedding`, `src/app/api/wedding`, `src/components/wedding`, `src/lib/wedding`, `scripts/photos.mjs`, `public/wedding`, and merge the Tailwind font settings and `htmlLimitedBots` from `next.config.js`).
-2. `npm install`, create `.env.local` from `.env.example` with `WEDDING_COOKIE_SECRET` (any long random string) and a test guest in `WEDDING_GUESTS_JSON`, e.g. `[{"name":"Test Guest","phone":"9999999999"}]`. Run `npm run dev`, open `http://localhost:3000/wedding?g=Test%20Guest`.
+2. `npm install`, create `.env.local` from `.env.example` with `WEDDING_COOKIE_SECRET` (any long random string, e.g. from `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`) and a test guest in `WEDDING_GUESTS_JSON`, e.g. `[{"name":"Test Guest","phone":"9999999999"}]`. Run `npm run dev`, open `http://localhost:3000/wedding?g=Test%20Guest`.
 3. Fill `inviteData.ts`: occasion, names, functions (and their ids in `src/lib/wedding/guests.ts`), story, travel. Then search the project for `Arjun`, `Meera`, `Sunita`, `Rakesh`, `Sharma`, `Jaipur`, `Delhi` and `your-domain.com` and replace every leftover.
 4. Apply the design brief and drop the sections they don't want: `references/customise.md` maps every file, colour, font and section.
 5. Photos: originals in `photos-src/`, run `npm run photos`, name them in `story[].photos`. The cartoon figures (`public/wedding/peeps/`) are neutral placeholders: keep, replace or remove (`references/customise.md`).
@@ -91,4 +91,5 @@ Offer once, don't push: the save-the-date page, an RSVP deadline, a short vertic
 - **Privacy.** Guest names and phone numbers live only in their Google Sheet and in `.env.local` / host env vars. Never commit `.env.local`, never print keys or phone numbers back in chat, keep the repo private if it holds real details. Pages are `noindex` already.
 - **Their words, not yours.** Story lines, welcome note and dress codes should sound like them. Draft, then ask them to edit; never invent facts about their lives.
 - **Phone first.** Most guests open the link from WhatsApp on a phone. Check every visual change at 375px wide.
+- **Windows, macOS and Linux.** Find out which they're on (or check the shell you're in) and give commands that work there. On Windows, PowerShell 5.1 has no `&&`, `cp`/`rm -rf`/`grep`/`openssl` differ or are missing, and paths use `\`; prefer one command per line, your own file tools, and `node -e "…"` one-liners, which behave the same everywhere. The template itself is cross-platform.
 - **Don't break the gate.** Keep the sheet lookup, phone-digit check and signed cookie unless they ask for an open page.

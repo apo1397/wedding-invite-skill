@@ -36,8 +36,10 @@ Colours are Tailwind arbitrary values (`text-[#572D3D]`). To re-theme, replace e
 | Hero green | `#4F5E46`, `#5A6B50` | hero arch |
 | Marigold | `#F7B733`, `#FFD26A`, `#E6D3A0` | toran flowers, diyas |
 
+Use your own file-editing tools, or this one-liner, which works the same in PowerShell, Terminal and bash (old colour first, new second):
+
 ```bash
-grep -rl "#572D3D" src | xargs perl -pi -e 's/#572D3D/#1F3A5F/gi'
+node -e "const fs=require('fs'),p=require('path');const[a,b]=process.argv.slice(1);(function w(d){for(const f of fs.readdirSync(d)){const q=p.join(d,f);if(fs.statSync(q).isDirectory())w(q);else if(/\.(tsx?|css)$/.test(f)){const s=fs.readFileSync(q,'utf8'),t=s.replace(new RegExp(a,'gi'),b);if(s!==t)fs.writeFileSync(q,t)}}})('src')" "#572D3D" "#1F3A5F"
 ```
 
 Then check contrast (text on background ≥ 4.5:1) and look at it at 375px wide.

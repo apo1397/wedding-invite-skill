@@ -21,7 +21,7 @@ Ask them to put the file in the project (any of mp3, m4a, wav).
 
 ## 3. Trim it to a small loop
 
-Use ffmpeg (`brew install ffmpeg` on Mac, `winget install ffmpeg` on Windows). Ask which part they want (start and end time), then:
+Use ffmpeg (`brew install ffmpeg` on Mac, `winget install Gyan.FFmpeg` on Windows, then close and reopen PowerShell so it's found). Ask which part they want (start and end time), then:
 
 ```bash
 ffmpeg -i song.m4a -ss 0:45 -to 2:00 -af "afade=t=in:d=1,afade=t=out:st=74:d=1" -ac 2 -b:a 128k public/wedding/music.mp3
@@ -31,7 +31,7 @@ ffmpeg -i song.m4a -ss 0:45 -to 2:00 -af "afade=t=in:d=1,afade=t=out:st=74:d=1" 
 - the fade-out start `st=` = length − 1 second, so the loop doesn't click
 - 128 kbps keeps a 75-second clip around 1.2 MB, which loads fast on mobile data
 
-Play it on loop to check the seam. If it jumps, move the cut to the end of a musical phrase.
+The command is the same in PowerShell, Terminal and bash. Play it on loop to check the seam. If it jumps, move the cut to the end of a musical phrase.
 
 ## 4. Check it on the site
 
