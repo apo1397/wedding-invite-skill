@@ -44,12 +44,9 @@ Build each guest's link with the sheet formula in `google-sheet.md`. Draft a sho
 > Hi Priya! We're getting married 💍 and it wouldn't be the same without you. Your personal invite is here, with everything about the days, the venues and the RSVP:
 > https://example.com/wedding?g=Priya%20Gupta
 
-## Optional: know who opened it
+## Analytics and notifications
 
-- **Mixpanel** (free): create a project, copy its **project token** into `MIXPANEL_TOKEN`. Events: Landed, Opened, Blocked (name not found), Calendar, Directions, RSVP yes/no, each with the guest's name. Phone numbers are never sent.
-- **Telegram pings**: message @BotFather → `/newbot` → copy the token into `TELEGRAM_BOT_TOKEN`. Send the new bot any message, then open `https://api.telegram.org/bot<token>/getUpdates` and copy `chat.id` into `TELEGRAM_CHAT_ID`. They'll get "✅ Priya opened their invite" and "💌 Priya accepts · 2 guests".
-
-Both stay silent (log-only) when their env vars are empty.
+If they chose any (Activity tab, Telegram pings, Mixpanel), make sure the same env vars are set on the host, then open a test link on the live site and confirm a row / ping / event arrives. Setup is in `analytics-notifications.md`.
 
 ## Updating after launch
 

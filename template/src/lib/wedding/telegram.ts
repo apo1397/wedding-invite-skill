@@ -12,7 +12,7 @@ export async function notify(text: string) {
     await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ chat_id: chat, text: `${text}\n${stamp()} IST` }),
+      body: JSON.stringify({ chat_id: chat, text: `${text}\n${stamp()}` }),
     });
   } catch (e) {
     console.error('telegram failed', e);

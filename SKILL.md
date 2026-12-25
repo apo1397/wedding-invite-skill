@@ -11,7 +11,8 @@ What the finished site does:
 - **Personal links.** Each guest gets `https://their-site/wedding?g=Guest%20Name`. The name is checked against a Google Sheet guest list; a typed name also needs the last 4 digits of the guest's phone. Unknown names are politely turned away.
 - **The invite.** An envelope that opens (and starts the music), a hero with countdown, "Our story" chapters with photos, the functions with venue, dress code, map and add-to-calendar, travel and stay, a photo strip, and an RSVP form that writes to the same Google Sheet.
 - **Save-the-date page** (`/wedding/save-the-date`): a simple public page for everyone, no guest list.
-- **Link previews** so WhatsApp shows a proper card; optional guest-activity tracking (Mixpanel) and phone pings (Telegram).
+- **Link previews** so WhatsApp shows a proper card.
+- **Know who opened it** (optional): every open, failed gate attempt and RSVP logged to an Activity tab in the same sheet, phone pings via a Telegram bot, and Mixpanel charts.
 
 ## Phase 0 — Ask before you build (required)
 
@@ -27,12 +28,13 @@ What the finished site does:
 5. Do they need RSVPs, and what should it ask (attending yes/no, number of guests, plus-one names, a message)?
 6. Which sections do they want? (story with photos, functions & dress code, travel & stay, things to do nearby, photo strip, countdown, music)
 7. Do they also want a separate save-the-date page?
+8. Do they want to know who opened it? Offer three optional extras (`references/analytics-notifications.md`): an **Activity** tab in the Google Sheet (every open, failed gate attempt and RSVP as a row, plus a "haven't opened yet" list), **Telegram pings** to their phone, and **Mixpanel** charts.
 
 **Round 3 — look, music and launch**
-8. How should it feel, and do they have references? (Instagram reels, screenshots, Pinterest, a printed card.) See Phase 1.
-9. Music: a particular song or mood, and do they already have the audio file? See `references/music.md`.
-10. Where will it live: their own domain, a new one, or a free host address? Do they have a GitHub account (needed for the free hosting route)?
-11. By when do they want to start sending links?
+9. How should it feel, and do they have references? (Instagram reels, screenshots, Pinterest, a printed card.) See Phase 1.
+10. Music: a particular song or mood, and do they already have the audio file? See `references/music.md`.
+11. Where will it live: their own domain, a new one, or a free host address? Do they have a GitHub account (needed for the free hosting route)?
+12. By when do they want to start sending links?
 
 Then write back a **plan**: the occasion preset you'll use (`references/occasions.md`), the functions, which sections stay or go, gate on/off, RSVP fields, what you still need from them (photos, story, venue links, music file), and the order you'll work in. Wait for a clear "yes" before Phase 1.
 
@@ -67,13 +69,15 @@ Skip if they chose an open page with no guest list (then remove the gate: render
 
 Otherwise read `references/google-sheet.md` and teach them, one step at a time: make the sheet (guest tab + `RSVP` tab with the exact headers), create a Google Cloud service account, share the sheet with it, put the four env vars in `.env.local`. You can't click through Google Cloud for them; wait for "done" after each step. Never ask them to paste the private key into chat. Test: a guest from the sheet opens the invite, an RSVP lands as a new row.
 
+Then set up whichever analytics / notification options they picked in Phase 0, following `references/analytics-notifications.md`, and test each with a fresh link.
+
 ## Phase 6 — Go live
 
 Follow `references/deploy.md`: private GitHub repo, import into Vercel (or any Next.js host), env vars there, domain, then verify live: the gate, an RSVP row, the WhatsApp link preview. Show them how to make each guest's link and draft a short message to send with it, in their voice.
 
 ## Phase 7 — Optional extras
 
-Offer once, don't push: the save-the-date page, Mixpanel analytics and Telegram pings (`references/deploy.md`), an RSVP deadline, a short vertical invite video for Instagram/WhatsApp status.
+Offer once, don't push: the save-the-date page, an RSVP deadline, a short vertical invite video for Instagram/WhatsApp status.
 
 ## Rules
 

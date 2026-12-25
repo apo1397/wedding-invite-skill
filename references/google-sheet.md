@@ -1,8 +1,9 @@
 # Google Sheet: guest list + RSVP storage
 
-One Google Sheet does two jobs:
+One Google Sheet does three jobs:
 1. **Guest list** (first tab): who may open the invite. The site reads it on every check, so adding a row lets a new guest in right away, with no redeploy.
 2. **RSVP** tab: every reply from the RSVP form is added as a new row.
+3. **Activity** tab (optional analytics): a row each time a guest lands, opens, gets blocked, taps directions or calendar, or RSVPs. See `analytics-notifications.md`.
 
 The site talks to the sheet through a Google Cloud **service account**, a robot user with its own email. You share the sheet with that email, like sharing with a person. No Google sign-in is shown to guests.
 
@@ -28,7 +29,8 @@ Teach this one step at a time and wait for "done" after each. You can't click th
    |---|---|---|---|---|---|---|
 
    The site appends a row per reply: time (in the invite's time zone), guest name, Yes/No, number of people, plus-one names, (blank), their note. If a guest RSVPs twice, both rows are kept; the newest is the current answer.
-4. Copy the **sheet ID**: the long part of the URL between `/d/` and `/edit`.
+4. If they want analytics, add a third tab named exactly **`Activity`** with headers `When | Event | Guest | Detail`.
+5. Copy the **sheet ID**: the long part of the URL between `/d/` and `/edit`.
 
 ## Step 2: create the service account (about 5 minutes, free)
 
@@ -62,7 +64,7 @@ After that, they can delete the JSON file or keep it somewhere safe outside the 
 
 1. Add themselves as a guest row with their phone.
 2. Open `http://localhost:3000/wedding?g=Their%20Name` → the envelope should show "For Their Name".
-3. Send an RSVP → a new row appears in the `RSVP` tab within a few seconds.
+3. Send an RSVP → a new row appears in the `RSVP` tab within a few seconds (and `Landed` / `Opened` / `RSVP yes` rows in `Activity`, if they made it).
 4. Open `/api/wedding/reset` to clear the saved guest on this browser, then type the name on the gate → it should ask for the last 4 phone digits.
 
 ## Guest links

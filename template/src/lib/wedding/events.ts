@@ -1,8 +1,9 @@
 import { after } from 'next/server';
 import { looksLikePhone } from './guests';
 import { notify } from './telegram';
+import { appendRow, sheetTime } from './sheet';
 
-// Guest events go to Mixpanel (server-side, so the token never reaches the browser);
+// Guest events go to the sheet's "Activity" tab (When | Event | Guest | Detail) and, if MIXPANEL_TOKEN is set, Mixpanel (server-side, so the token never reaches the browser);
 // Telegram is an optional extra ping (pass '' to skip it, e.g. for page views). Sent after the response so a slow API never holds a guest up.
 export function logEvent(kind: string, guest: string, detail = '', telegram?: string) {
   // Links/typed queries can be a phone number — never ship one to analytics.
@@ -10,6 +11,7 @@ export function logEvent(kind: string, guest: string, detail = '', telegram?: st
   after(async () => {
     await Promise.all([
       track(kind, name, detail),
+      appendRow('Activity', [sheetTime(), kind, name, detail]).catch((e) => console.error('activity log failed', e)),
       telegram === '' ? undefined : notify(telegram ?? `${kind}: ${guest}${detail ? ` · ${detail}` : ''}`),
     ]);
   });

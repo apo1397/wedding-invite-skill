@@ -1,5 +1,9 @@
 import { createSign } from 'node:crypto';
 import type { GuestRow } from './guests';
+import { inviteData } from './inviteData';
+
+// Timestamps written to the sheet, in the invite's time zone
+export const sheetTime = () => new Date().toLocaleString('en-IN', { timeZone: inviteData.timeZone });
 
 // Service-account JWT -> OAuth token -> Sheets API. ponytail: hand-rolled to avoid googleapis (~100 deps).
 let cachedToken: { value: string; exp: number } | null = null;
@@ -76,7 +80,8 @@ export async function loadGuests(): Promise<GuestRow[]> {
 
 // Appends one row to a named tab (must exist).
 //   RSVP: When | Name | Attending | Guests | Plus-ones | Events | Message
-export async function appendRow(tab: 'RSVP', row: string[]) {
+//   Activity: When | Event | Guest | Detail
+export async function appendRow(tab: 'RSVP' | 'Activity', row: string[]) {
   if (!process.env.WEDDING_SHEET_ID) return console.log(`[${tab}:dry-run]`, row);
   const res = await fetch(api(`${tab}!A:G:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`), {
     method: 'POST',
