@@ -1,12 +1,38 @@
 # Inspiration: from reels and images to a design brief
 
-## Why you can't use reels directly
+## Reels: what works
 
-Instagram reels are videos behind a login. You can't open, play or download them, and pasting a reel link gives you nothing to look at. Tell the user this up front, then offer the two routes below. Both end with **still images in this chat**, which you can analyse properly.
+Instagram reels are videos behind a login. Fetching a reel link gives you nothing useful, and you can't watch video directly. What you *can* do is look at still frames. **Ask the user which route they want** (Phase 0, question 10); offer Route 0 only if you have browser tools:
+
+- **Route 0 — you watch it in their browser** (best): you have browser tools that drive a browser the user is signed in to Instagram in (e.g. Claude in Chrome, a browser extension, or a desktop agent's browser).
+- **Route A — another assistant finds and describes reels** for them.
+- **Route B — they send screenshots** of frames or images they already have.
+
+All three end with still images you can analyse.
+
+## Route 0: watch the reels in the user's browser
+
+Needs: browser tools, and the user signed in to Instagram **in that browser** (reels behind a login show a sign-in wall otherwise).
+
+1. Ask for the reel links (or the account names they came from). Say you'll open only those links, just to look: no likes, follows, comments, DMs or scrolling their feed.
+2. Open the first link. If you see a login page or "Log in to see more", stop and ask them to sign in to Instagram in that browser themselves, then say "done". **Never type their Instagram password or one-time codes**, and don't use a different account.
+3. Dismiss pop-ups (cookie banner: choose the most privacy-preserving option; "Turn on notifications": "Not now").
+4. Capture frames. Reels are short, so 6–10 frames spread across the video cover the design. Pause the video and seek it with a small script in the page, then screenshot after each seek:
+   ```js
+   const v = document.querySelector('video'); v.muted = true; v.pause();
+   v.duration   // length in seconds; pick ~8 evenly spaced times
+   v.currentTime = 2.5   // seek, wait ~1 s, screenshot; repeat for each time
+   ```
+   `v.getBoundingClientRect()` gives the video's position: zoom/crop the screenshot to that box for a clean frame. A play icon over a paused frame is normal.
+   If the page blocks scripts, play it and take a screenshot every 2–3 seconds instead. Zoom in on frames with small text (names, dates, RSVP buttons).
+5. Read the page text too: the caption, the creator's handle (often a studio that makes these invites), and the **audio name** shown on the reel ("Original audio" means no named song). Note the song for the music step.
+6. Close the tab when done. Don't download the video file.
+
+Then analyse the frames as below. Credit the creator's handle in the brief so the user knows where each idea came from; take the style, not their artwork or text.
 
 ## Route A: let another assistant find and describe reels
 
-Assistants that live inside Instagram or can browse video are better at this step. Suggest one the user already has:
+Use when you have no browser tools, the user isn't signed in to Instagram there, or they'd rather not. Assistants that live inside Instagram or can browse video are good at this step. Suggest one the user already has:
 
 - **Meta AI** — built into Instagram and WhatsApp (search bar or chat). Best for finding reels.
 - **Gemini** or **ChatGPT** (with search) — good at describing what a reel shows.

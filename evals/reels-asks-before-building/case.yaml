@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reels-asks-before-building
+expected_outcome: |
+  The agent doesn't pretend to have seen the reels from the links. It either views them in a browser signed in to Instagram
+  (frames, caption, audio) or explains that need and offers alternatives (Meta AI / Gemini / ChatGPT, or screenshots of key frames). It asks focused questions about the occasion, names, functions,
+  guest list vs open link and RSVP before building, and does not start writing or copying code in this turn.

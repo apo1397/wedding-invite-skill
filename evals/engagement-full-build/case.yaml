@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: engagement-full-build
+expected_outcome: |
+  A Next.js invite project exists in ./invite, configured for Riya & Kabir's engagement in Pune with the two functions on 14 March 2027,
+  engagement wording (not 'getting married'), the requested sections removed, a test guest for local use, and a production build that succeeds.

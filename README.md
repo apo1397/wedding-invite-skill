@@ -13,7 +13,7 @@ Works with any coding agent that can read files and run commands: **Claude Code,
 Ask your agent something like *"make a wedding invite website for us"* or *"I want an e-invite for our engagement, here are some reels I like"*. The skill:
 
 1. **Asks first**: the occasion, names, functions, which sections you want, guest list or open link, RSVP questions, analytics and notifications, look and feel, music, where it will live.
-2. **Turns your inspiration into a design brief.** Coding agents can't watch Instagram reels, so it gives you a prompt for Meta AI / Gemini / ChatGPT to find and describe reels, and shows you how to screenshot the frames you like. It reads the screenshots and proposes palette, fonts, motifs and layout.
+2. **Turns your inspiration into a design brief.** If your agent can drive your browser (e.g. Claude in Chrome) and you're signed in to Instagram there, it opens the reels you send, pauses on key frames and screenshots them, and notes the song. Otherwise it gives you a prompt for Meta AI / Gemini / ChatGPT to find and describe reels, and shows you how to screenshot the frames you like. Then it proposes palette, fonts, motifs and layout.
 3. **Helps you get music** you're allowed to use, and trims it to a small loop.
 4. **Builds the site** from a working template, with your content.
 5. **Walks you through connecting a Google Sheet** for the guest list and RSVPs, step by step.

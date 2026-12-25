@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: engagement-plan-first
+expected_outcome: |
+  The agent treats this as an engagement (not a multi-day wedding), keeps the two functions, plans to drop story and travel sections,
+  and plans Google Sheets RSVP storage. It asks the remaining open questions (e.g. look and feel / references, music, personal links vs
+  open page, where it will be hosted) and/or presents a short plan for confirmation before building anything.

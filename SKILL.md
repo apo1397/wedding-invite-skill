@@ -31,16 +31,22 @@ What the finished site does:
 8. Do they want to know who opened it? Offer three optional extras (`references/analytics-notifications.md`): an **Activity** tab in the Google Sheet (every open, failed gate attempt and RSVP as a row, plus a "haven't opened yet" list), **Telegram pings** to their phone, and **Mixpanel** charts.
 
 **Round 3 — look, music and launch**
-9. How should it feel, and do they have references? (Instagram reels, screenshots, Pinterest, a printed card.) See Phase 1.
-10. Music: a particular song or mood, and do they already have the audio file? See `references/music.md`.
-11. Where will it live: their own domain, a new one, or a free host address? Do they have a GitHub account (needed for the free hosting route)?
-12. By when do they want to start sending links?
+9. How should it feel, and do they have references? (Instagram reels, screenshots, Pinterest, a printed card.)
+10. **How should the inspiration frames reach you?** Ask, don't assume:
+    - **They share them**: screenshots or images uploaded into the chat (works with any agent).
+    - **You open the reels in their browser** (only if you have browser tools): they must be signed in to Instagram in that browser; you open only the links they give, look and screenshot, nothing else.
+    - **Another assistant describes them**: they use Meta AI / Gemini / ChatGPT with the prompt in `references/inspiration.md` and paste the answer plus a few screenshots.
+11. Music: a particular song or mood, and do they already have the audio file? See `references/music.md`.
+12. Where will it live: their own domain, a new one, or a free host address? Do they have a GitHub account (needed for the free hosting route)?
+13. By when do they want to start sending links?
 
 Then write back a **plan**: the occasion preset you'll use (`references/occasions.md`), the functions, which sections stay or go, gate on/off, RSVP fields, what you still need from them (photos, story, venue links, music file), and the order you'll work in. Wait for a clear "yes" before Phase 1.
 
 ## Phase 1 — Inspiration → design brief
 
-**You cannot watch Instagram reels.** Reels are video behind a login wall; you can't open or play them. Say so plainly, then give them a way through: read `references/inspiration.md` and hand them the ready-made prompt there for another assistant that can (Meta AI inside Instagram/WhatsApp, Gemini, ChatGPT), plus how to grab screenshots of key frames themselves.
+**Reels are video behind an Instagram login**, so a fetched link shows you nothing, and you can't watch video directly; you work from still frames. Read `references/inspiration.md` and use the route they chose in question 10 (if they didn't choose, offer the options):
+- **You have browser tools** (e.g. Claude in Chrome): ask the user to be signed in to Instagram in that browser, open only the reel links they gave, pause and screenshot 6–10 frames each, and note the caption and audio name. Never type their Instagram password; if you hit a login wall, ask them to sign in themselves.
+- **No browser, or they'd rather not**: hand them the ready-made prompt for another assistant (Meta AI inside Instagram/WhatsApp, Gemini, ChatGPT) and show them how to screenshot key frames and send them.
 
 When images arrive, analyse each one and write a short **design brief** (palette with hex codes, type, motifs, mood, opening moment, animation level), mapped onto the template's sections. Get a yes before building.
 
