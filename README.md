@@ -17,13 +17,49 @@ Ask Claude Code something like *"make a wedding invite website for us"* or *"I w
 5. **Walks you through connecting a Google Sheet** for the guest list and RSVPs, step by step.
 6. **Helps you go live** and drafts the message to send with each link.
 
-## Install
+## Install (2 minutes)
+
+You need [Claude Code](https://claude.com/claude-code) (terminal, desktop app or VS Code), [Node.js 20+](https://nodejs.org) and [git](https://git-scm.com/downloads). [ffmpeg](https://ffmpeg.org/download.html) is optional, for trimming music.
+
+### Mac / Linux
+
+Open Terminal and paste:
 
 ```bash
 git clone https://github.com/apo1397/wedding-invite-skill.git ~/.claude/skills/wedding-invite
 ```
 
-Then start Claude Code in an empty folder (or your existing Next.js project) and describe what you want. You'll need Node.js 20+; ffmpeg helps for the music step.
+### Windows
+
+Open PowerShell and paste:
+
+```powershell
+git clone https://github.com/apo1397/wedding-invite-skill.git "$env:USERPROFILE\.claude\skills\wedding-invite"
+```
+
+### Without git
+
+1. Click the green **Code** button at the top of this page → **Download ZIP**, and unzip it.
+2. Rename the folder to `wedding-invite`.
+3. Move it into your skills folder: `~/.claude/skills/` on Mac/Linux, `C:\Users\<you>\.claude\skills\` on Windows (create the folders if they don't exist; `.claude` is hidden — on Mac press `Cmd+Shift+.` in Finder to see it).
+
+### Check it worked
+
+Start a new Claude Code session and type `/wedding-invite`. If it appears in the list, you're set. (Restart Claude Code if it was already open.)
+
+### Update later
+
+```bash
+git -C ~/.claude/skills/wedding-invite pull
+```
+
+## Use it
+
+1. Make an empty folder for your invite and open Claude Code in it (`mkdir our-invite && cd our-invite && claude`, or File → Open Folder in the desktop app).
+2. Say what you want, for example:
+   - *"Make a wedding invite website for us. Here are some reels I like."*
+   - *"/wedding-invite — engagement e-invite for Riya and Kabir, Pune, 14 March"*
+3. Answer its questions; it builds, shows you previews, and walks you through the Google Sheet and going live.
 
 ## What's inside
 
