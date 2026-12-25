@@ -12,8 +12,13 @@ Works with any coding agent that can read files and run commands: **Claude Code,
 
 Ask your agent something like *"make a wedding invite website for us"* or *"I want an e-invite for our engagement, here are some reels I like"*. The skill:
 
-1. **Asks first**: the occasion, names, functions, which sections you want, guest list or open link, RSVP questions, analytics and notifications, look and feel, music, where it will live.
-2. **Turns your inspiration into a design brief.** If your agent can drive your browser (e.g. Claude in Chrome) and you're signed in to Instagram there, it opens the reels you send, pauses on key frames and screenshots them, and notes the song. Otherwise it gives you a prompt for Meta AI / Gemini / ChatGPT to find and describe reels, and shows you how to screenshot the frames you like. Then it proposes palette, fonts, motifs and layout.
+1. **Asks first**: the occasion, names, functions, which sections you want, guest list or open link, RSVP questions, analytics and notifications, look and feel, how you'll share inspiration (your screenshots, its browser, or another assistant), music, where it will live. Nothing gets built until you approve a short plan.
+2. **Turns your inspiration into a design brief.** You choose how it sees your references:
+   - **Share screenshots** of reels, Pinterest pins or cards in the chat (any agent).
+   - **Let it watch the reels in your browser**: if your agent can drive your browser (e.g. Claude in Chrome) and you're signed in to Instagram there, it opens only the links you give, pauses on key frames, screenshots them and notes the song. It never types your Instagram password and doesn't like, follow or comment.
+   - **Ask another assistant**: it gives you a ready prompt for Meta AI / Gemini / ChatGPT to find and describe reels.
+
+   Then it proposes palette, fonts, motifs and layout for your OK.
 3. **Helps you get music** you're allowed to use, and trims it to a small loop.
 4. **Builds the site** from a working template, with your content.
 5. **Walks you through connecting a Google Sheet** for the guest list and RSVPs, step by step.
@@ -83,6 +88,7 @@ Tip: use a capable model and attach your inspiration screenshots directly in the
 
 - `SKILL.md`: the step-by-step playbook the agent follows
 - `references/`: guides for occasions, inspiration, details, music, Google Sheets, analytics & notifications, customising and deployment
+- `evals/`: three test cases (reels → asks first, engagement plan, full engagement build) you can run with `claude plugin eval .`
 - `template/`: the complete Next.js 15 app with a fictional couple (Arjun & Meera, Jaipur). Try it on its own:
 
   ```bash
