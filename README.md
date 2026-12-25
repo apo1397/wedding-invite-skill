@@ -1,6 +1,8 @@
 # Celebration invite skill
 
-A Claude Code skill that builds a personalised invitation website for a wedding, engagement, roka, sangeet, reception, anniversary or any other function, with your guest list and RSVPs in a Google Sheet.
+An AI agent skill that builds a personalised invitation website for a wedding, engagement, roka, sangeet, reception, anniversary or any other function, with your guest list and RSVPs in a Google Sheet.
+
+Works with any coding agent that can read files and run commands: **Claude Code, OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, OpenCode** and others. It's a plain [Agent Skill](https://agentskills.io) (a `SKILL.md` playbook + guides + a template), so there's nothing agent-specific to set up.
 
 **What guests get:** their own link (`/wedding?g=Their%20Name`), an envelope that opens with music, your story with photos, every function with venue, dress code, map and add-to-calendar, travel and stay details, and an RSVP form. Names not on the list are politely turned away.
 
@@ -8,10 +10,10 @@ A Claude Code skill that builds a personalised invitation website for a wedding,
 
 ## How it works
 
-Ask Claude Code something like *"make a wedding invite website for us"* or *"I want an e-invite for our engagement, here are some reels I like"*. The skill:
+Ask your agent something like *"make a wedding invite website for us"* or *"I want an e-invite for our engagement, here are some reels I like"*. The skill:
 
 1. **Asks first**: the occasion, names, functions, which sections you want, guest list or open link, RSVP questions, analytics and notifications, look and feel, music, where it will live.
-2. **Turns your inspiration into a design brief.** Claude can't watch Instagram reels, so it gives you a prompt for Meta AI / Gemini / ChatGPT to find and describe reels, and shows you how to screenshot the frames you like. It reads the screenshots and proposes palette, fonts, motifs and layout.
+2. **Turns your inspiration into a design brief.** Coding agents can't watch Instagram reels, so it gives you a prompt for Meta AI / Gemini / ChatGPT to find and describe reels, and shows you how to screenshot the frames you like. It reads the screenshots and proposes palette, fonts, motifs and layout.
 3. **Helps you get music** you're allowed to use, and trims it to a small loop.
 4. **Builds the site** from a working template, with your content.
 5. **Walks you through connecting a Google Sheet** for the guest list and RSVPs, step by step.
@@ -19,51 +21,67 @@ Ask Claude Code something like *"make a wedding invite website for us"* or *"I w
 
 ## Install (2 minutes)
 
-You need [Claude Code](https://claude.com/claude-code) (terminal, desktop app or VS Code), [Node.js 20+](https://nodejs.org) and [git](https://git-scm.com/downloads). [ffmpeg](https://ffmpeg.org/download.html) is optional, for trimming music.
+You need a coding agent, [Node.js 20+](https://nodejs.org) and [git](https://git-scm.com/downloads). [ffmpeg](https://ffmpeg.org/download.html) is optional, for trimming music.
 
-### Mac / Linux
+### Option A: one command, any agent (recommended)
 
-Open Terminal and paste:
+```bash
+npx skills add apo1397/wedding-invite-skill
+```
+
+The open [`skills`](https://github.com/vercel-labs/skills) installer asks which agents you use (Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode, Windsurf…) and puts the skill where each one looks. Add `-g` to install it for all your projects instead of just the current folder.
+
+### Option B: clone into your agent's skills folder
+
+Claude Code (Mac/Linux):
 
 ```bash
 git clone https://github.com/apo1397/wedding-invite-skill.git ~/.claude/skills/wedding-invite
 ```
 
-### Windows
-
-Open PowerShell and paste:
+Claude Code (Windows PowerShell):
 
 ```powershell
 git clone https://github.com/apo1397/wedding-invite-skill.git "$env:USERPROFILE\.claude\skills\wedding-invite"
 ```
 
-### Without git
+OpenAI Codex:
 
-1. Click the green **Code** button at the top of this page → **Download ZIP**, and unzip it.
-2. Rename the folder to `wedding-invite`.
-3. Move it into your skills folder: `~/.claude/skills/` on Mac/Linux, `C:\Users\<you>\.claude\skills\` on Windows (create the folders if they don't exist; `.claude` is hidden — on Mac press `Cmd+Shift+.` in Finder to see it).
+```bash
+git clone https://github.com/apo1397/wedding-invite-skill.git ~/.codex/skills/wedding-invite
+```
+
+Other agents: clone it into the skills folder your agent's docs name (many also read `.agents/skills/` in your project).
+
+### Option C: any agent, no skills support needed
+
+Clone or download it anywhere (green **Code** button → **Download ZIP**), then start your agent and say:
+
+> Read `/path/to/wedding-invite-skill/SKILL.md` and follow it to build our wedding invite.
+
+This works with any agent that can read files, including ones without built-in skills.
 
 ### Check it worked
 
-Start a new Claude Code session and type `/wedding-invite`. If it appears in the list, you're set. (Restart Claude Code if it was already open.)
+Start a new session and ask *"what skills do you have?"*, or in Claude Code type `/wedding-invite`. Restart the agent if it was already open.
 
 ### Update later
 
-```bash
-git -C ~/.claude/skills/wedding-invite pull
-```
+Re-run `npx skills add apo1397/wedding-invite-skill` (Option A), or `git pull` inside the cloned folder (Options B and C).
 
 ## Use it
 
-1. Make an empty folder for your invite and open Claude Code in it (`mkdir our-invite && cd our-invite && claude`, or File → Open Folder in the desktop app).
+1. Make an empty folder for your invite and open your agent in it (e.g. `mkdir our-invite && cd our-invite`, then `claude`, `codex`, `gemini`, or open the folder in Cursor / VS Code).
 2. Say what you want, for example:
    - *"Make a wedding invite website for us. Here are some reels I like."*
-   - *"/wedding-invite — engagement e-invite for Riya and Kabir, Pune, 14 March"*
+   - *"Use the wedding-invite skill: engagement e-invite for Riya and Kabir, Pune, 14 March."*
 3. Answer its questions; it builds, shows you previews, and walks you through the Google Sheet and going live.
+
+Tip: use a capable model and attach your inspiration screenshots directly in the chat; the design step depends on the agent being able to see images.
 
 ## What's inside
 
-- `SKILL.md`: the step-by-step playbook Claude follows
+- `SKILL.md`: the step-by-step playbook the agent follows
 - `references/`: guides for occasions, inspiration, details, music, Google Sheets, analytics & notifications, customising and deployment
 - `template/`: the complete Next.js 15 app with a fictional couple (Arjun & Meera, Jaipur). Try it on its own:
 
