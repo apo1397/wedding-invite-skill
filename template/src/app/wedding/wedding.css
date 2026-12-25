@@ -1,0 +1,69 @@
+html:has([data-wedding]) {
+  scroll-behavior: smooth;
+}
+
+/* paper grain: tiny SVG noise tile */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.34 0 0 0 0 0.18 0 0 0 0 0.24 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.9; }
+  100% { transform: translate3d(var(--drift), 112vh, 0) rotate(560deg); opacity: 0; }
+}
+.petal {
+  position: absolute;
+  top: 0;
+  animation: petal-fall var(--dur) linear infinite;
+  animation-delay: var(--delay);
+  will-change: transform;
+}
+
+@keyframes sheen {
+  from { transform: translateX(-160%) skewX(-18deg); }
+  to { transform: translateX(260%) skewX(-18deg); }
+}
+.sheen {
+  animation: sheen 3.2s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+.nudge { animation: nudge 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .petal, .sheen, .nudge { animation: none; }
+  .petal { display: none; }
+}
+
+/* ---- creative pass: wallpapers, garland, diyas ---- */
+.wallpaper-paisley {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%23B99A60' stroke-width='1'%3E%3Cg transform='translate(20 12)'%3E%3Cpath d='M40 4c22 6 34 30 24 52-8 18-32 26-46 12C6 56 10 34 24 24c6-5 10-12 16-20z'/%3E%3Cpath d='M38 22c10 4 14 16 8 26-5 8-16 10-22 4-6-7-2-18 6-22 3-2 5-5 8-8z'/%3E%3Ccircle cx='34' cy='46' r='2'/%3E%3C/g%3E%3Cg transform='translate(120 128) rotate(180)'%3E%3Cpath d='M40 4c22 6 34 30 24 52-8 18-32 26-46 12C6 56 10 34 24 24c6-5 10-12 16-20z'/%3E%3Cpath d='M38 22c10 4 14 16 8 26-5 8-16 10-22 4-6-7-2-18 6-22 3-2 5-5 8-8z'/%3E%3Ccircle cx='34' cy='46' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 170px 170px;
+}
+.wallpaper-jaali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='%23B99A60' stroke-width='0.8'%3E%3Cpath d='M24 0L48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3Cpath d='M0 0L48 48M48 0L0 48' opacity='.5'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+.sway { transform-origin: 50% 0; animation: sway 6s ease-in-out infinite; }
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) translateY(0); opacity: 1; }
+  30% { transform: scale(0.94, 1.08) translateY(-1px); opacity: 0.92; }
+  55% { transform: scale(1.05, 0.95) translateY(0.5px); opacity: 1; }
+  80% { transform: scale(0.97, 1.04) translateY(-0.5px); opacity: 0.95; }
+}
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.6s ease-in-out infinite; }
+.flame-glow { transform-box: fill-box; transform-origin: center; animation: flicker 1.6s ease-in-out infinite reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sway, .flame, .flame-glow { animation: none; }
+}
